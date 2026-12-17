@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17453c">
+  <meta name="description" content="《猫咪的身份证》互动书页：点击封面书名，翻开目录，读每一章的开端。">
+  <title>猫咪的身份证 · 互动书页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section class="screen cover-screen is-active" id="coverScreen" aria-label="封面">
+      <div class="cover-stage">
+        <h1 class="sr-only">猫咪的身份证</h1>
+        <div class="book-cover" id="bookCover">
+          <img class="cover-base" src="assets/cover-clean.jpg" alt="《猫咪的身份证》封面，画着几只猫和一棵猫爬架" draggable="false">
+          <button class="title-trigger" id="titleTrigger" type="button" aria-label="点击书名，打开《猫咪的身份证》">
+            <img src="assets/title-card.png" alt="猫咪的身份证" draggable="false">
+          </button>
+        </div>
+        <p class="cover-hint" id="coverHint">轻点书名，翻开这本书</p>
+      </div>
+    </section>
+
+    <section class="screen toc-screen" id="tocScreen" aria-label="目录" aria-hidden="true">
+      <div class="toc-inner">
+        <div class="toc-main" aria-label="目录列表">
+          <header class="toc-header">
+            <p class="toc-eyebrow">猫咪的身份证 · CONTENTS</p>
+            <h1 class="toc-title">目录</h1>
+            <p class="toc-sub">品种是基本信息，日常才是活页</p>
+          </header>
+          <nav class="toc-grid" id="tocGrid" aria-label="章节目录"></nav>
+        </div>
+        <div class="toc-footer">
+          <button class="ghost-button" id="backToCover" type="button">回到封面</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen chapter-screen" id="chapterScreen" aria-label="章节" aria-hidden="true">
+      <div class="chapter-inner">
+        <div class="chapter-topbar">
+          <button class="ghost-button" id="backToToc" type="button">← 返回目录</button>
+          <span class="chapter-pageno" id="chapterPageNo"></span>
+        </div>
+        <article class="chapter-paper" id="chapterPaper">
+          <div class="chapter-grid">
+            <figure class="chapter-art">
+              <img id="chapterImg" alt="">
+            </figure>
+            <div class="chapter-text">
+              <p class="chapter-kicker" id="chapterKicker"></p>
+              <h1 class="chapter-title" id="chapterTitle"></h1>
+              <div class="chapter-rule" aria-hidden="true"></div>
+              <div class="chapter-body" id="chapterBody"></div>
+            </div>
+          </div>
+        </article>
+        <figure class="spread-paper" id="spreadPaper" hidden>
+          <div class="spread-stage" id="spreadStage">
+            <img id="spreadImg" alt="" draggable="false">
+            <div class="prologue-overlay" id="prologueOverlay" hidden>
+              <div class="prologue-page" id="prologuePage" aria-hidden="true">
+                <img id="prologuePageImg" src="assets/prologue-page.png" alt="" draggable="false">
+              </div>
+              <div class="prologue-fold" id="prologueFold" aria-hidden="true"></div>
+              <div class="prologue-cat" id="prologueCat" aria-hidden="true">
+                <img class="prologue-cat-part prologue-cat-left" src="assets/prologue-cat.png" alt="" draggable="false">
+                <img class="prologue-cat-part prologue-cat-right" src="assets/prologue-cat.png" alt="" draggable="false">
+              </div>
+              <img class="prologue-text-left" id="prologueTextLeft" src="assets/prologue-text.png" alt="" draggable="false" aria-hidden="true">
+              <button class="prologue-grip" id="prologueGrip" type="button" aria-label="按住左边猫咪腋下的手，向右拖动，拉长猫咪并展开序章"></button>
+              <p class="prologue-hint" id="prologueHint" aria-hidden="true">按住左边猫腋下，向右拉长 →</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
