@@ -47,9 +47,9 @@
 │  ├─ prologue-page.png     序章底页 + 右页文字
 │  ├─ toc-art.jpg      目录插画（目录页和章节页背景）
 │  ├─ toc-book.jpg     书籍13目录跨页（已不使用，保留备选）
-│  ├─ burmese-left.png      缅甸猫（猫探头）最终帧
-│  ├─ burmese-right.png     缅甸猫（袋中无猫）底帧
-│  ├─ burmese-cat.png       缅甸猫探头用的猫图层
+│  ├─ burmese-left.webp      缅甸猫（猫探头）最终帧（网页压缩版）
+│  ├─ burmese-right.webp     缅甸猫（袋中无猫）底帧（网页压缩版）
+│  ├─ burmese-cat.webp       缅甸猫探头用的猫图层（网页压缩版）
 │  └─ ch-00.jpg … ch-10.jpg  未排版章节的章首插画
 └─ README.md
 ```
