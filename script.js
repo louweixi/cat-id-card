@@ -177,7 +177,8 @@
   const TOC_SUBITEMS = {
     "chapter-1": [
       { label: "品种怎么读", page: 7, target: "chapter1" },
-      { label: "英国短毛", page: 8, target: "british" }
+      { label: "英国短毛", page: 8, target: "british" },
+      { label: "缅甸猫", page: "网页", target: "burmese", aria: "缅甸猫，网页内容页" }
     ]
   };
 
@@ -194,6 +195,8 @@
   const backToToc = document.getElementById("backToToc");
   const chapterScreen = document.getElementById("chapterScreen");
   const chapterPaper = document.getElementById("chapterPaper");
+  const burmesePaper = document.getElementById("burmesePaper");
+  const burmeseArt = document.getElementById("burmeseArt");
   const spreadPaper = document.getElementById("spreadPaper");
   const spreadImg = document.getElementById("spreadImg");
   const spreadStage = document.getElementById("spreadStage");
@@ -211,6 +214,7 @@
 
   let currentView = "cover";
   let titleBusy = false;
+  let burmeseTimer = 0;
   const PROLOGUE_REVEAL_START = 50;
   const PROLOGUE_STRETCH_MAX = 0.25;
   const PROLOGUE_FINISH_AT = 0.6;
@@ -280,11 +284,22 @@
         const sub = document.createElement("button");
         sub.type = "button";
         sub.className = "toc-subitem";
-        sub.setAttribute("aria-label", `${item.label}，第 ${item.page} 页`);
+        const subAria =
+          item.aria ||
+          (typeof item.page === "number"
+            ? `${item.label}，第 ${item.page} 页`
+            : `${item.label}，${item.page}`);
+        sub.setAttribute("aria-label", subAria);
         sub.innerHTML =
           `<span class="toc-subname">${escapeHtml(item.label)}</span>` +
           `<span class="toc-subpage">${item.page}</span>`;
-        sub.addEventListener("click", () => openSpread(item.target));
+        sub.addEventListener("click", () => {
+          if (item.target === "burmese") {
+            openBurmese();
+          } else {
+            openSpread(item.target);
+          }
+        });
         column.appendChild(sub);
       });
     });
@@ -303,6 +318,7 @@
 
     chapterPaper.hidden = false;
     spreadPaper.hidden = true;
+    burmesePaper.hidden = true;
     chapterScreen.classList.remove("is-spread");
     chapterKicker.textContent = kicker;
     chapterTitle.textContent = chapter.title;
@@ -332,6 +348,46 @@
     requestAnimationFrame(() => chapterTitle.focus({ preventScroll: true }));
   }
 
+  function playBurmesePeek() {
+    if (!burmesePaper) return;
+    window.clearTimeout(burmeseTimer);
+    burmesePaper.classList.remove("is-peeking", "is-resting");
+    // Restart the CSS animation from its first frame.
+    void burmesePaper.offsetWidth;
+    if (reduceMotion.matches) {
+      burmesePaper.classList.add("is-resting");
+      return;
+    }
+    burmesePaper.classList.add("is-peeking");
+    burmeseTimer = window.setTimeout(() => {
+      burmesePaper.classList.remove("is-peeking");
+      burmesePaper.classList.add("is-resting");
+    }, 1600);
+  }
+
+  function openBurmese() {
+    window.clearTimeout(prologue.timer);
+    window.clearTimeout(burmeseTimer);
+    prologue.dragging = false;
+    prologue.open = false;
+    prologue.settling = false;
+    prologueOverlay.classList.remove("is-dragging", "is-settling");
+    prologueOverlay.hidden = true;
+    spreadStage.classList.remove("is-prologue");
+    spreadImg.classList.remove("spread-img--layered");
+
+    chapterPaper.hidden = true;
+    spreadPaper.hidden = true;
+    burmesePaper.hidden = false;
+    chapterScreen.classList.add("is-spread");
+    chapterPageNo.textContent = "网页内容页";
+    chapterScreen.scrollTop = 0;
+    showView("chapter");
+    document.title = "缅甸猫 · 猫咪的身份证";
+    // Let the page transition begin before the cat starts rising.
+    burmeseTimer = window.setTimeout(playBurmesePeek, 200);
+  }
+
   function openSpread(key) {
     const spread = SPREADS[key];
     if (!spread) return;
@@ -351,6 +407,7 @@
 
     chapterPaper.hidden = true;
     spreadPaper.hidden = false;
+    burmesePaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     spreadImg.src = spread.img;
     spreadImg.alt = spread.alt;
@@ -617,6 +674,7 @@
   });
 
   titleTrigger.addEventListener("click", startTitleFall);
+  burmeseArt.addEventListener("click", playBurmesePeek);
   backToCover.addEventListener("click", backToCoverView);
   backToToc.addEventListener("click", backToTocView);
 
