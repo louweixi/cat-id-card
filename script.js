@@ -365,6 +365,23 @@
     }, 1600);
   }
 
+  function whenBurmeseImagesReady() {
+    const images = [...burmeseArt.querySelectorAll("img")];
+    return Promise.all(
+      images.map(
+        (img) =>
+          new Promise((resolve) => {
+            if (img.complete) {
+              resolve();
+              return;
+            }
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          })
+      )
+    );
+  }
+
   function openBurmese() {
     window.clearTimeout(prologue.timer);
     window.clearTimeout(burmeseTimer);
@@ -384,8 +401,15 @@
     chapterScreen.scrollTop = 0;
     showView("chapter");
     document.title = "缅甸猫 · 猫咪的身份证";
-    // Let the page transition begin before the cat starts rising.
-    burmeseTimer = window.setTimeout(playBurmesePeek, 200);
+    // Show the assembled page first, then let the cat settle and peek once
+    // the artwork has actually arrived (important on slower connections).
+    burmesePaper.classList.remove("is-peeking");
+    burmesePaper.classList.add("is-resting");
+    whenBurmeseImagesReady().then(() => {
+      if (currentView !== "chapter" || burmesePaper.hidden) return;
+      window.clearTimeout(burmeseTimer);
+      burmeseTimer = window.setTimeout(playBurmesePeek, 250);
+    });
   }
 
   function openSpread(key) {
@@ -674,7 +698,12 @@
   });
 
   titleTrigger.addEventListener("click", startTitleFall);
-  burmeseArt.addEventListener("click", playBurmesePeek);
+  burmeseArt.addEventListener("click", () => {
+    window.clearTimeout(burmeseTimer);
+    whenBurmeseImagesReady().then(() => {
+      if (currentView === "chapter" && !burmesePaper.hidden) playBurmesePeek();
+    });
+  });
   backToCover.addEventListener("click", backToCoverView);
   backToToc.addEventListener("click", backToTocView);
 
