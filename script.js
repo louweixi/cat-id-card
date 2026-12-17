@@ -178,7 +178,8 @@
     "chapter-1": [
       { label: "品种怎么读", page: 7, target: "chapter1" },
       { label: "英国短毛", page: 8, target: "british" },
-      { label: "缅甸猫", page: "网页", target: "burmese", aria: "缅甸猫，网页内容页" }
+      { label: "缅甸猫", page: "网页", target: "burmese", aria: "缅甸猫，网页内容页" },
+      { label: "玩具虎猫", page: "网页", target: "toyger", aria: "玩具虎猫，网页内容页" }
     ]
   };
 
@@ -197,6 +198,9 @@
   const chapterPaper = document.getElementById("chapterPaper");
   const burmesePaper = document.getElementById("burmesePaper");
   const burmeseArt = document.getElementById("burmeseArt");
+  const toygerPaper = document.getElementById("toygerPaper");
+  const toygerArt = document.getElementById("toygerArt");
+  const toygerHint = document.getElementById("toygerHint");
   const spreadPaper = document.getElementById("spreadPaper");
   const spreadImg = document.getElementById("spreadImg");
   const spreadStage = document.getElementById("spreadStage");
@@ -296,6 +300,8 @@
         sub.addEventListener("click", () => {
           if (item.target === "burmese") {
             openBurmese();
+          } else if (item.target === "toyger") {
+            openToyger();
           } else {
             openSpread(item.target);
           }
@@ -319,6 +325,7 @@
     chapterPaper.hidden = false;
     spreadPaper.hidden = true;
     burmesePaper.hidden = true;
+    toygerPaper.hidden = true;
     chapterScreen.classList.remove("is-spread");
     chapterKicker.textContent = kicker;
     chapterTitle.textContent = chapter.title;
@@ -396,6 +403,7 @@
     chapterPaper.hidden = true;
     spreadPaper.hidden = true;
     burmesePaper.hidden = false;
+    toygerPaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     chapterPageNo.textContent = "网页内容页";
     chapterScreen.scrollTop = 0;
@@ -410,6 +418,46 @@
       window.clearTimeout(burmeseTimer);
       burmeseTimer = window.setTimeout(playBurmesePeek, 250);
     });
+  }
+
+  function setToygerClawed(clawed) {
+    if (!toygerPaper) return;
+    toygerPaper.classList.toggle("is-clawed", clawed);
+    toygerArt.setAttribute("aria-pressed", String(clawed));
+    const label = clawed
+      ? "再点一下，让玩具虎猫收回爪子"
+      : "点一下，让玩具虎猫伸出爪子";
+    toygerArt.setAttribute("aria-label", label);
+    toygerArt.title = clawed ? "再点一下，收回爪子" : "点一下，伸出爪子";
+    toygerHint.textContent = clawed ? "再点一下，收回爪子。" : "点一下，伸出爪子。";
+  }
+
+  function toggleToygerClaws() {
+    if (!toygerPaper || toygerPaper.hidden) return;
+    setToygerClawed(!toygerPaper.classList.contains("is-clawed"));
+  }
+
+  function openToyger() {
+    window.clearTimeout(prologue.timer);
+    window.clearTimeout(burmeseTimer);
+    prologue.dragging = false;
+    prologue.open = false;
+    prologue.settling = false;
+    prologueOverlay.classList.remove("is-dragging", "is-settling");
+    prologueOverlay.hidden = true;
+    spreadStage.classList.remove("is-prologue");
+    spreadImg.classList.remove("spread-img--layered");
+
+    chapterPaper.hidden = true;
+    spreadPaper.hidden = true;
+    burmesePaper.hidden = true;
+    toygerPaper.hidden = false;
+    chapterScreen.classList.add("is-spread");
+    chapterPageNo.textContent = "网页内容页";
+    chapterScreen.scrollTop = 0;
+    showView("chapter");
+    document.title = "玩具虎猫 · 猫咪的身份证";
+    setToygerClawed(false);
   }
 
   function openSpread(key) {
@@ -432,6 +480,7 @@
     chapterPaper.hidden = true;
     spreadPaper.hidden = false;
     burmesePaper.hidden = true;
+    toygerPaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     spreadImg.src = spread.img;
     spreadImg.alt = spread.alt;
@@ -704,6 +753,7 @@
       if (currentView === "chapter" && !burmesePaper.hidden) playBurmesePeek();
     });
   });
+  toygerArt.addEventListener("click", toggleToygerClaws);
   backToCover.addEventListener("click", backToCoverView);
   backToToc.addEventListener("click", backToTocView);
 
