@@ -12,6 +12,8 @@
   <link rel="preload" as="image" href="assets/burmese-cat.webp">
   <link rel="preload" as="image" href="assets/toyger-left.webp">
   <link rel="preload" as="image" href="assets/toyger-right.webp">
+  <link rel="preload" as="image" href="assets/balinese-base.webp">
+  <link rel="preload" as="image" href="assets/balinese-wiggle.webp">
 </head>
 <body>
   <main id="app">
@@ -93,6 +95,23 @@
             <img class="toyger-frame toyger-left" src="assets/toyger-left.webp" alt="" draggable="false" aria-hidden="true">
             <img class="toyger-frame toyger-right" src="assets/toyger-right.webp" alt="" draggable="false" aria-hidden="true">
           </button>
+        </article>
+        <article class="balinese-paper" id="balinesePaper" hidden aria-label="巴厘 · 东方型与纤细型组">
+          <div class="balinese-copy">
+            <p class="balinese-kicker">东方型与纤细型组</p>
+            <h1 class="balinese-title">巴厘 <span class="balinese-en">Balinese</span></h1>
+            <p class="balinese-body">产自美国，长毛、东方，暹罗型、长毛。</p>
+            <p class="balinese-body">每周梳毛 2 次；健康筛查重点为牙病、呼吸和遗传筛查。</p>
+            <p class="balinese-body">它和暹罗的关系类似“长毛版”，但被毛、尾部和围脖需要更多护理。</p>
+            <p class="balinese-hint">点一下嘴巴，它会抖一抖。</p>
+          </div>
+          <div class="balinese-art">
+            <div class="balinese-stage" id="balineseStage">
+              <img class="balinese-frame balinese-base" src="assets/balinese-base.webp" alt="巴厘猫的脸部插画" draggable="false">
+              <img class="balinese-frame balinese-wiggle" src="assets/balinese-wiggle.webp" alt="" draggable="false" aria-hidden="true">
+              <button class="balinese-mouth" id="balineseMouth" type="button" aria-label="点一下，让巴厘的嘴抖一抖" title="点一下，让嘴巴抖一抖"></button>
+            </div>
+          </div>
         </article>
         <figure class="spread-paper" id="spreadPaper" hidden>
           <div class="spread-stage" id="spreadStage">

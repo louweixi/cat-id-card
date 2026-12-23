@@ -179,7 +179,8 @@
       { label: "品种怎么读", page: 7, target: "chapter1" },
       { label: "英国短毛", page: 8, target: "british" },
       { label: "缅甸猫", page: "网页", target: "burmese", aria: "缅甸猫，网页内容页" },
-      { label: "玩具虎猫", page: "网页", target: "toyger", aria: "玩具虎猫，网页内容页" }
+      { label: "玩具虎猫", page: "网页", target: "toyger", aria: "玩具虎猫，网页内容页" },
+      { label: "巴厘", page: "网页", target: "balinese", aria: "巴厘猫，网页内容页" }
     ]
   };
 
@@ -201,6 +202,9 @@
   const toygerPaper = document.getElementById("toygerPaper");
   const toygerArt = document.getElementById("toygerArt");
   const toygerHint = document.getElementById("toygerHint");
+  const balinesePaper = document.getElementById("balinesePaper");
+  const balineseStage = document.getElementById("balineseStage");
+  const balineseMouth = document.getElementById("balineseMouth");
   const spreadPaper = document.getElementById("spreadPaper");
   const spreadImg = document.getElementById("spreadImg");
   const spreadStage = document.getElementById("spreadStage");
@@ -219,6 +223,7 @@
   let currentView = "cover";
   let titleBusy = false;
   let burmeseTimer = 0;
+  let balineseTimer = 0;
   const PROLOGUE_REVEAL_START = 50;
   const PROLOGUE_STRETCH_MAX = 0.25;
   const PROLOGUE_FINISH_AT = 0.6;
@@ -302,6 +307,8 @@
             openBurmese();
           } else if (item.target === "toyger") {
             openToyger();
+          } else if (item.target === "balinese") {
+            openBalinese();
           } else {
             openSpread(item.target);
           }
@@ -326,6 +333,7 @@
     spreadPaper.hidden = true;
     burmesePaper.hidden = true;
     toygerPaper.hidden = true;
+    balinesePaper.hidden = true;
     chapterScreen.classList.remove("is-spread");
     chapterKicker.textContent = kicker;
     chapterTitle.textContent = chapter.title;
@@ -404,6 +412,7 @@
     spreadPaper.hidden = true;
     burmesePaper.hidden = false;
     toygerPaper.hidden = true;
+    balinesePaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     chapterPageNo.textContent = "网页内容页";
     chapterScreen.scrollTop = 0;
@@ -452,12 +461,50 @@
     spreadPaper.hidden = true;
     burmesePaper.hidden = true;
     toygerPaper.hidden = false;
+    balinesePaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     chapterPageNo.textContent = "网页内容页";
     chapterScreen.scrollTop = 0;
     showView("chapter");
     document.title = "玩具虎猫 · 猫咪的身份证";
     setToygerClawed(false);
+  }
+
+  function playBalineseQuiver() {
+    if (!balineseStage || balinesePaper.hidden) return;
+    window.clearTimeout(balineseTimer);
+    balineseStage.classList.remove("is-quivering");
+    void balineseStage.offsetWidth;
+    if (reduceMotion.matches) return;
+    balineseStage.classList.add("is-quivering");
+    balineseTimer = window.setTimeout(() => {
+      balineseStage.classList.remove("is-quivering");
+    }, 780);
+  }
+
+  function openBalinese() {
+    window.clearTimeout(prologue.timer);
+    window.clearTimeout(burmeseTimer);
+    window.clearTimeout(balineseTimer);
+    prologue.dragging = false;
+    prologue.open = false;
+    prologue.settling = false;
+    prologueOverlay.classList.remove("is-dragging", "is-settling");
+    prologueOverlay.hidden = true;
+    spreadStage.classList.remove("is-prologue");
+    spreadImg.classList.remove("spread-img--layered");
+
+    chapterPaper.hidden = true;
+    spreadPaper.hidden = true;
+    burmesePaper.hidden = true;
+    toygerPaper.hidden = true;
+    balinesePaper.hidden = false;
+    balineseStage.classList.remove("is-quivering");
+    chapterScreen.classList.add("is-spread");
+    chapterPageNo.textContent = "网页内容页";
+    chapterScreen.scrollTop = 0;
+    showView("chapter");
+    document.title = "巴厘 · 猫咪的身份证";
   }
 
   function openSpread(key) {
@@ -481,6 +528,7 @@
     spreadPaper.hidden = false;
     burmesePaper.hidden = true;
     toygerPaper.hidden = true;
+    balinesePaper.hidden = true;
     chapterScreen.classList.add("is-spread");
     spreadImg.src = spread.img;
     spreadImg.alt = spread.alt;
@@ -754,6 +802,7 @@
     });
   });
   toygerArt.addEventListener("click", toggleToygerClaws);
+  balineseMouth.addEventListener("click", playBalineseQuiver);
   backToCover.addEventListener("click", backToCoverView);
   backToToc.addEventListener("click", backToTocView);
 
