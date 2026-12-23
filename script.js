@@ -470,16 +470,16 @@
     setToygerClawed(false);
   }
 
-  function playBalineseQuiver() {
+  function playBalinesePout() {
     if (!balineseStage || balinesePaper.hidden) return;
     window.clearTimeout(balineseTimer);
-    balineseStage.classList.remove("is-quivering");
+    balineseStage.classList.remove("is-pouting");
     void balineseStage.offsetWidth;
     if (reduceMotion.matches) return;
-    balineseStage.classList.add("is-quivering");
+    balineseStage.classList.add("is-pouting");
     balineseTimer = window.setTimeout(() => {
-      balineseStage.classList.remove("is-quivering");
-    }, 780);
+      balineseStage.classList.remove("is-pouting");
+    }, 1650);
   }
 
   function openBalinese() {
@@ -499,7 +499,7 @@
     burmesePaper.hidden = true;
     toygerPaper.hidden = true;
     balinesePaper.hidden = false;
-    balineseStage.classList.remove("is-quivering");
+    balineseStage.classList.remove("is-pouting");
     chapterScreen.classList.add("is-spread");
     chapterPageNo.textContent = "网页内容页";
     chapterScreen.scrollTop = 0;
@@ -802,7 +802,7 @@
     });
   });
   toygerArt.addEventListener("click", toggleToygerClaws);
-  balineseMouth.addEventListener("click", playBalineseQuiver);
+  balineseMouth.addEventListener("click", playBalinesePout);
   backToCover.addEventListener("click", backToCoverView);
   backToToc.addEventListener("click", backToTocView);
 

@@ -10,10 +10,11 @@
   <link rel="preload" as="image" href="assets/burmese-right.webp">
   <link rel="preload" as="image" href="assets/burmese-left.webp">
   <link rel="preload" as="image" href="assets/burmese-cat.webp">
+  <link rel="preload" as="image" href="assets/burmese-top.webp">
   <link rel="preload" as="image" href="assets/toyger-left.webp">
   <link rel="preload" as="image" href="assets/toyger-right.webp">
-  <link rel="preload" as="image" href="assets/balinese-base.webp">
-  <link rel="preload" as="image" href="assets/balinese-wiggle.webp">
+  <link rel="preload" as="image" href="assets/balinese-normal.webp">
+  <link rel="preload" as="image" href="assets/balinese-pout.webp">
 </head>
 <body>
   <main id="app">
@@ -79,6 +80,7 @@
             <span class="burmese-cat" aria-hidden="true">
               <img src="assets/burmese-cat.webp" alt="" draggable="false">
             </span>
+            <img class="burmese-image burmese-top" src="assets/burmese-top.webp" alt="" draggable="false" aria-hidden="true">
             <img class="burmese-image burmese-final" src="assets/burmese-left.webp" alt="" draggable="false" aria-hidden="true">
           </button>
         </article>
@@ -103,13 +105,13 @@
             <p class="balinese-body">产自美国，长毛、东方，暹罗型、长毛。</p>
             <p class="balinese-body">每周梳毛 2 次；健康筛查重点为牙病、呼吸和遗传筛查。</p>
             <p class="balinese-body">它和暹罗的关系类似“长毛版”，但被毛、尾部和围脖需要更多护理。</p>
-            <p class="balinese-hint">点一下嘴巴，它会抖一抖。</p>
+            <p class="balinese-hint">点一下嘴巴，努一下嘴。</p>
           </div>
           <div class="balinese-art">
             <div class="balinese-stage" id="balineseStage">
-              <img class="balinese-frame balinese-base" src="assets/balinese-base.webp" alt="巴厘猫的脸部插画" draggable="false">
-              <img class="balinese-frame balinese-wiggle" src="assets/balinese-wiggle.webp" alt="" draggable="false" aria-hidden="true">
-              <button class="balinese-mouth" id="balineseMouth" type="button" aria-label="点一下，让巴厘的嘴抖一抖" title="点一下，让嘴巴抖一抖"></button>
+              <img class="balinese-frame balinese-normal" src="assets/balinese-normal.webp" alt="巴厘猫的脸部插画" draggable="false">
+              <img class="balinese-frame balinese-pout" src="assets/balinese-pout.webp" alt="" draggable="false" aria-hidden="true">
+              <button class="balinese-mouth" id="balineseMouth" type="button" aria-label="点一下，让巴厘努一下嘴" title="点一下，努一下嘴"></button>
             </div>
           </div>
         </article>

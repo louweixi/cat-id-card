@@ -596,8 +596,9 @@ img { max-width: 100%; }
   transform: translateY(21%);
   will-change: transform;
 }
+.burmese-top { z-index: 3; }
 .burmese-final {
-  z-index: 3;
+  z-index: 4;
   opacity: 0;
 }
 .burmese-paper.is-resting .burmese-final { opacity: 1; }
@@ -789,7 +790,7 @@ img { max-width: 100%; }
 .balinese-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1150 / 880;
+  aspect-ratio: 965 / 780;
 }
 .balinese-frame {
   position: absolute;
@@ -801,30 +802,29 @@ img { max-width: 100%; }
   pointer-events: none;
   user-select: none;
 }
-.balinese-base { z-index: 1; }
-.balinese-wiggle {
+.balinese-normal { z-index: 1; }
+.balinese-pout {
   z-index: 2;
   opacity: 0;
-  -webkit-mask-image: radial-gradient(ellipse 34% 30% at 42% 66%, #000 0%, #000 60%, transparent 100%);
-  mask-image: radial-gradient(ellipse 34% 30% at 42% 66%, #000 0%, #000 60%, transparent 100%);
-  will-change: opacity;
+  transition: opacity .55s ease;
 }
-.balinese-stage.is-quivering .balinese-wiggle {
-  animation: balineseJowl .72s steps(1, end) both;
+.balinese-stage.is-pouting .balinese-pout {
+  animation: balinesePout 1.6s ease-in-out both;
 }
-@keyframes balineseJowl {
-  0%, 100% { opacity: 0; }
-  8%, 24%, 40%, 56%, 72% { opacity: 1; }
-  16%, 32%, 48%, 64%, 80% { opacity: 0; }
+@keyframes balinesePout {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  58% { opacity: 1; }
+  100% { opacity: 0; }
 }
 .balinese-mouth {
   appearance: none;
   -webkit-appearance: none;
   position: absolute;
-  top: 49%;
-  left: 29%;
+  top: 44%;
+  left: 27%;
   z-index: 3;
-  width: 26%;
+  width: 28%;
   aspect-ratio: 1;
   margin: 0;
   padding: 0;
