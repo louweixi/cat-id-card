@@ -4,6 +4,8 @@
 
 在线版（GitHub Pages）：https://louweixi.github.io/cat-id-card/
 
+新手操作教程：[新手编辑教程.md](新手编辑教程.md)
+
 ## 交互流程
 
 1. **封面**：只显示封面。书名卡片（标题字及其方框）可以直接点击。
@@ -54,6 +56,7 @@
 │  ├─ toyger-left.webp       玩具虎猫（收爪）帧（网页压缩版）
 │  ├─ toyger-right.webp      玩具虎猫（伸爪）帧（网页压缩版）
 │  └─ ch-00.jpg … ch-10.jpg  未排版章节的章首插画
+├─ 新手编辑教程.md     给新手的修改、动效、新增页面和发布教程
 └─ README.md
 ```
 
