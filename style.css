@@ -596,9 +596,8 @@ img { max-width: 100%; }
   transform: translateY(21%);
   will-change: transform;
 }
-.burmese-top { z-index: 3; }
 .burmese-final {
-  z-index: 4;
+  z-index: 3;
   opacity: 0;
 }
 .burmese-paper.is-resting .burmese-final { opacity: 1; }

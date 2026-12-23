@@ -54,7 +54,6 @@
 │  ├─ burmese-left.webp      缅甸猫（猫探头）最终帧（网页压缩版）
 │  ├─ burmese-right.webp     缅甸猫（袋中无猫）底帧（网页压缩版）
 │  ├─ burmese-cat.webp       缅甸猫探头用的猫图层（网页压缩版）
-│  ├─ burmese-top.webp       缅甸猫探头时挡在猫前面的包口/背带层
 │  ├─ toyger-left.webp       玩具虎猫（收爪）帧（网页压缩版）
 │  ├─ toyger-right.webp      玩具虎猫（伸爪）帧（网页压缩版）
 │  ├─ balinese-normal.webp   巴厘猫（普通嘴部状态）
